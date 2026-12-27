@@ -1,11 +1,12 @@
 import Skeleton from '@/components/common/Skeleton';
 import EventCard from '@/components/events/EventCard';
 import api from '@/lib/axios';
-import { useEffect, useState } from 'react';
-import { Link } from 'react-router';
+import { useEffect, useRef, useState } from 'react';
+import { Link, useSearchParams } from 'react-router';
 import { useInView } from "react-intersection-observer";
 import EventFilterBar from '@/components/events/EventFilterBar';
-import { useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
+import { setFormat } from '@/store/slices/filterSlice';
 
 
 export default function ExplorePage() {
@@ -15,15 +16,32 @@ export default function ExplorePage() {
   const [isMoreLoading, setIsMoreLoading] = useState(false);
   const [pagination, setPaginaton] = useState({page: 1 , total: 0 , hasMore: false});
   const filters = useSelector((state) => state.filters);
+  const [searchParams, setSearchParams] = useSearchParams();
+  const dispatch = useDispatch();
+  const activeRequestId = useRef(0);
 
   async function fetchEvents(page = 1, append = false) {
+    const thisRequestId = ++activeRequestId.current;
+
     if(page === 1){
       setIsLoading(true);
     } else {
       setIsMoreLoading(true);
     }
+
+    const params = new URLSearchParams();
+    params.set("page" , page);
+  
+    if (filters.format){
+      params.set("format", filters.format);
+    }
+  
     try {
-      const {data : events , pagination} = await api.get(`/api/events?page=${page}&format=${filters.format}`,);
+      const {data : events , pagination} = await api.get(`/api/events?${params.toString()}`,);
+
+      if(thisRequestId !== activeRequestId.current){
+        return;
+      }
 
       if(append){
         setEvents((prev) => [...prev, ...events]);
@@ -36,6 +54,17 @@ export default function ExplorePage() {
     setIsLoading(false);
     setIsMoreLoading(false);
   }
+
+  useEffect(() => {
+    const urlFormat = searchParams.get("format");
+
+    if(urlFormat){
+      dispatch(setFormat(urlFormat));
+    } else {
+      dispatch(setFormat(""))
+    }
+  } , [searchParams, dispatch]);
+
 
   useEffect(() => {
     fetchEvents(1, false);
