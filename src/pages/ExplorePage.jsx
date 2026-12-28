@@ -3,8 +3,8 @@ import EventCard from '@/components/events/EventCard';
 import api from '@/lib/axios';
 import { useEffect, useRef, useState } from 'react';
 import { useInView } from "react-intersection-observer";
-import EventFilterBar from '@/components/events/EventFilterBar';
 import { useEventFilters } from '@/hooks/useEventFilters';
+import { EventFilterBar } from '@/components/events/EventFilterBar';
 
 
 export default function ExplorePage() {
