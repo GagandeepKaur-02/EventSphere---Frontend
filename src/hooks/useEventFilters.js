@@ -7,12 +7,13 @@ export function useEventFilters() {
     const isPaidParam = searchParams.get("isPaid");
 
     const filters = useMemo(() => {
-        return{
+        return {
             format: searchParams.get("format") || "",
             isPaid: isPaidParam === "true" ? true : isPaidParam === "false" ? false : "",
             category: searchParams.get("category") || "",
+            search: searchParams.get("search") || "",
         };
-    },[searchParams]);
+    }, [searchParams]);
 
     function updateParams(updates) {
         const params = new URLSearchParams(searchParams);
@@ -37,6 +38,9 @@ export function useEventFilters() {
         }
         if (filters.category) {
             params.set("category", String(filters.category));
+        }
+        if (filters.search) {
+            params.set("search", String(filters.search));
         }
         return params.toString();
     }
