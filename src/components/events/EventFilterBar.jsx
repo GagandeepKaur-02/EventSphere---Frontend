@@ -167,6 +167,7 @@ console.log(isDebouncing);
             <option value="price_asc">Price: Low to High</option>
             <option value="price_desc">Price: High to Low</option>
             <option value="title_asc">Title: A – Z</option>
+            <option value="title_desc">Title: Z – A</option>
           </select>
           <ChevronDown className="text-stone-400 w-4 h-4 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-xs" />
         </div>
