@@ -14,7 +14,7 @@ export function useEventFilters() {
             search: searchParams.get("search") || "",
             city: searchParams.get("city") || "",
             sort: searchParams.get("sort") || "startDate",
-            order: searchParams.get("order" || "asc"),
+            order: searchParams.get("order") || "asc",
         };
     }, [searchParams]);
 
@@ -57,11 +57,29 @@ export function useEventFilters() {
         return params.toString();
     }
 
+    const hasActiveFilters = useMemo(() => {
+        return Boolean(
+            filters.search ||
+            filters.category ||
+            filters.city  ||
+            filters.isPaid !== "" ||
+            filters.order !== "asc" ||
+            filters.sort !== "startDate" ||
+            filters.format,
+        );
+    }, [filters]);
+
+    function resetFilters() {
+        setSearchParams(new URLSearchParams())
+    }
+
     return {
         apiQueryString,
         updateParams,
         searchParams,
         filters,
+        hasActiveFilters,
+        resetFilters,
     }
 
 }
