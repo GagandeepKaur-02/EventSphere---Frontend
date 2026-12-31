@@ -310,7 +310,10 @@ export const EventFilterBar = memo(() => {
         {hasActiveFilters && (
           <button
           type="button"
-          onClick={resetFilters}
+          onClick={() => {
+            resetFilters();
+            clearSearch();
+          }}
           className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-rose-600 hover:bg-rose-50 rounded-xl transition-colors shrink-0 cursor-pointer"
         >
           <RotateCcw className="w-3.4 h-3.5" />
