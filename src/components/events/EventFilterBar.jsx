@@ -37,6 +37,11 @@ console.log(isDebouncing);
     updateParams({ city: city === "All" ? "" : city });
   }
 
+  function handleSorting(e){
+    const [ sort, order] = e.target.value.split("_")
+    updateParams({sort, order})
+  }
+
   function handleFormatChange(format) {
     updateParams({ format });
   }
@@ -154,10 +159,11 @@ console.log(isDebouncing);
         <div className="relative min-w-35">
           <select
             name="sort"
+            onChange={handleSorting}
             className="w-full px-3 py-2 text-xs font-medium rounded-xl bg-[#FAF9F5] border border-[#DDD9CE] focus:border-[#E65100] outline-none text-stone-800 appearance-none cursor-pointer"
           >
-            <option value="startDate_asc">Earliest First</option>
-            <option value="startDate_desc">Latest First</option>
+            <option value="startDate_asc">Soonest first</option>
+            <option value="startDate_desc">Furthest out</option>
             <option value="price_asc">Price: Low to High</option>
             <option value="price_desc">Price: High to Low</option>
             <option value="title_asc">Title: A – Z</option>

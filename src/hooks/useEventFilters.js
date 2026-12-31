@@ -13,6 +13,8 @@ export function useEventFilters() {
             category: searchParams.get("category") || "",
             search: searchParams.get("search") || "",
             city: searchParams.get("city") || "",
+            sort: searchParams.get("sort") || "startDate",
+            order: searchParams.get("order" || "asc"),
         };
     }, [searchParams]);
 
@@ -45,6 +47,12 @@ export function useEventFilters() {
         }
         if (filters.city) {
             params.set("city", String(filters.city));
+        }
+        if (filters.sort) {
+            params.set("sort", String(filters.sort));
+        }
+        if (filters.order) {
+            params.set("order", String(filters.order));
         }
         return params.toString();
     }
