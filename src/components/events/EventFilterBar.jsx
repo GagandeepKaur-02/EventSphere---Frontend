@@ -96,6 +96,11 @@ export const EventFilterBar = memo(() => {
     });
   }
 
+  function clearDate() {
+    setRange({ from: undefined, to: undefined });
+    updateParams({ startDate: null, endDate: null });
+  }
+
   function handleFormatChange(format) {
     updateParams({ format });
   }
@@ -317,6 +322,7 @@ return (
               <div className="flex items-center justify-between sm:justify-end w-full sm:w-auto gap-3">
                 <button
                   type="button"
+                  onClick={clearDate}
                   className="text-xs text-stone-600 hover:text-stone-900 font-semibold cursor-pointer underline underline-offset-4"
                 >
                   Clear dates
